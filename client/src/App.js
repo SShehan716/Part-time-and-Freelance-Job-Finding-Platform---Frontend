@@ -2,16 +2,22 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
 import AppLayout from './components/AppLayout';
+import JobListPage from './pages/JobListPage';
 
-const Home = lazy(() => import('./pages/Home'));
+const Home = lazy(() => import('./pages/HomePage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
-const Dashboard = lazy(() => import('./pages/Dashboard'));
-const Jobs = lazy(() => import('./pages/Jobs'));
-const JobDetail = lazy(() => import('./pages/JobDetail'));
-const Profile = lazy(() => import('./pages/Profile'));
-const Publisher = lazy(() => import('./pages/Publisher'));
-const Admin = lazy(() => import('./pages/Admin'));
+const Dashboard = lazy(() => import('./pages/DashboardPage'));
+const JobDetail = lazy(() => import('./pages/JobDetailPage'));
+const ProfilePage = lazy(() => import('./pages/ProfilePage'));
+
 const NotFound = lazy(() => import('./pages/NotFound'));
+const WishlistPage = lazy(() => import('./pages/WishlistPage'));
+const PublisherDashboard = lazy(() => import('./pages/PublisherDashboard'));
+const JobFormPage = lazy(() => import('./pages/JobFormPage'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const RegisterPublisherPage = lazy(() => import('./pages/RegisterPublisherPage'));
+const RegisterFreelancerPage = lazy(() => import('./pages/RegisterFreelancerPage'));
+const EmployerSubscriptionPage = lazy(() => import('./pages/EmployerSubscriptionPage'));
 
 function App() {
   return (
@@ -38,7 +44,7 @@ function App() {
             element={
               <ProtectedRoute>
                 <AppLayout>
-                  <Jobs />
+                  <JobListPage />
                 </AppLayout>
               </ProtectedRoute>
             }
@@ -58,7 +64,7 @@ function App() {
             element={
               <ProtectedRoute>
                 <AppLayout>
-                  <Profile />
+                  <ProfilePage />
                 </AppLayout>
               </ProtectedRoute>
             }
@@ -68,7 +74,27 @@ function App() {
             element={
               <ProtectedRoute roles={["publisher", "admin"]}>
                 <AppLayout>
-                  <Publisher />
+                  <PublisherDashboard />
+                </AppLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/publisher/jobs/new"
+            element={
+              <ProtectedRoute roles={["publisher", "admin"]}>
+                <AppLayout>
+                  <JobFormPage />
+                </AppLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/publisher/jobs/:id/edit"
+            element={
+              <ProtectedRoute roles={["publisher", "admin"]}>
+                <AppLayout>
+                  <JobFormPage />
                 </AppLayout>
               </ProtectedRoute>
             }
@@ -78,11 +104,24 @@ function App() {
             element={
               <ProtectedRoute roles={["admin"]}>
                 <AppLayout>
-                  <Admin />
+                  <AdminDashboard />
                 </AppLayout>
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/wishlist"
+            element={
+              <ProtectedRoute>
+                <AppLayout>
+                  <WishlistPage />
+                </AppLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/register/publisher/*" element={<RegisterPublisherPage />} />
+          <Route path="/register/freelancer" element={<RegisterFreelancerPage />} />
+          <Route path="/register/employer-subscription" element={<EmployerSubscriptionPage />} />
 
           {/* Not found */}
           <Route path="*" element={<NotFound />} />
