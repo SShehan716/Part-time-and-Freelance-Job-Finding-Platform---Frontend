@@ -29,6 +29,19 @@ export const AuthProvider = ({ children }) => {
   // Login function
   const login = async (credentials) => {
     setLoading(true);
+    // TEMP: Mock login for development
+    if (
+      credentials.email === 'dev@example.com' &&
+      credentials.password === 'password'
+    ) {
+      const fakeToken = 'dev-jwt-token';
+      const fakeUser = { email: 'dev@example.com', role: ['user', 'publisher', 'admin'], name: 'Dev User' };
+      localStorage.setItem('jwt', fakeToken);
+      setUser(fakeUser);
+      setLoading(false);
+      return { success: true };
+    }
+    // END TEMP
     try {
       const res = await api.post('/login', credentials);
       const { token } = res.data;

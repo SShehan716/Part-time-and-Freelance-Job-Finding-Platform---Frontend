@@ -19,7 +19,13 @@ const LoginPage = () => {
   };
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh' }}>
+    <div
+      style={{
+        display: 'flex',
+        minHeight: '100vh',
+        flexDirection: 'row',
+      }}
+    >
       {/* Left Section */}
       <div
         style={{
@@ -30,21 +36,23 @@ const LoginPage = () => {
           flexDirection: 'column',
           justifyContent: 'center',
           alignItems: 'center',
-          padding: 48,
+          padding: '48px 24px',
+          minWidth: 0,
         }}
+        className="login-left"
       >
         {/* Logo or Icon */}
         <div style={{ fontSize: 64, marginBottom: 32 }}>
           <span role="img" aria-label="logo">✱</span>
         </div>
-        <div style={{ fontSize: 40, fontWeight: 700, marginBottom: 8, lineHeight: 1.1 }}>
-          Hello<br />SaleSkip!<span role="img" aria-label="wave">👋</span>
+        <div style={{ fontSize: 36, fontWeight: 700, marginBottom: 8, lineHeight: 1.1, textAlign: 'center' }}>
+          Welcome to JobFinder! <span role="img" aria-label="wave">👋</span>
         </div>
-        <div style={{ fontSize: 18, margin: '24px 0 0 0', maxWidth: 400, textAlign: 'left' }}>
-          Skip repetitive and manual sales-marketing tasks. Get highly productive through automation and save tons of time!
+        <div style={{ fontSize: 18, margin: '24px 0 0 0', maxWidth: 400, textAlign: 'center' }}>
+          Find your next part-time or freelance opportunity. Discover jobs, connect with employers, and manage your career—all in one place.
         </div>
         <div style={{ position: 'absolute', bottom: 24, left: 48, color: 'rgba(255,255,255,0.7)', fontSize: 14 }}>
-          © 2022 SaleSkip. All rights reserved.
+          © 2025 JobFinder. All rights reserved.
         </div>
       </div>
       {/* Right Section */}
@@ -56,11 +64,13 @@ const LoginPage = () => {
           flexDirection: 'column',
           justifyContent: 'center',
           alignItems: 'center',
-          padding: 48,
+          padding: '48px 24px',
+          minWidth: 0,
         }}
+        className="login-right"
       >
         <div style={{ width: '100%', maxWidth: 400 }}>
-          <div style={{ fontSize: 28, fontWeight: 700, marginBottom: 8 }}>SaleSkip</div>
+          <div style={{ fontSize: 28, fontWeight: 700, marginBottom: 8 }}>JobFinder</div>
           <div style={{ fontSize: 22, fontWeight: 600, marginBottom: 8 }}>Welcome Back!</div>
           <div style={{ marginBottom: 24, color: '#888', fontSize: 15 }}>
             Don't have an account?{' '}
@@ -98,6 +108,23 @@ const LoginPage = () => {
           </div>
         </div>
       </div>
+      <style>{`
+        @media (max-width: 767px) {
+          .login-left, .login-right {
+            flex: none !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            padding: 32px 8px !important;
+          }
+          .login-left {
+            display: none !important;
+          }
+          .login-right {
+            min-height: 100vh !important;
+            justify-content: flex-start !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };
